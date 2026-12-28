@@ -47,12 +47,10 @@ def Start():
     c = Chip(get_number("x-coefficient: "))
     d = Chip(get_number("y-coefficient: "))
     q = Chip(get_number("constant: "))
-    print(f"\nYour equations are:\n{Chip_a_c(a)} {Chip_b_d(b)} = {p}\n{Chip_a_c(c)} {Chip_b_d(d)} = {q}")
+    print(f"\nYour equations are:\n(1) {Chip_a_c(a)} {Chip_b_d(b)} = {p}\n(2) {Chip_a_c(c)} {Chip_b_d(d)} = {q}")
 
     epsilon = 1e-12
     det = a*d - b*c
-    grad1 = -a/b if abs(b) > epsilon else None
-    grad2 = -c/d if abs(d) > epsilon else None
 
     if abs(det) > epsilon:
         x = Chip((d*p - b*q)/det)
